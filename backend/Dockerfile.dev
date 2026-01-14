@@ -1,0 +1,23 @@
+# Development Dockerfile
+FROM node:20-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install all dependencies (including dev dependencies)
+RUN npm install
+
+# Copy application source
+COPY . .
+
+# Expose port
+EXPOSE 4000
+
+# Set environment to development
+ENV NODE_ENV=development
+
+# Start the application in development mode with watch
+CMD ["npm", "run", "dev"]
